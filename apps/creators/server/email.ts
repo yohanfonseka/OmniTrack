@@ -49,14 +49,14 @@ function escapeHtml(s: string) {
 
 /** One consistent, simple layout for every email. */
 function layout(to: string, subject: string, paragraphs: string[], button?: { label: string; url: string }): OutgoingEmail {
-  const text = [...paragraphs, button ? `${button.label}: ${button.url}` : '', '', '— CreatorTrack · creatortrack.lk']
+  const text = [...paragraphs, button ? `${button.label}: ${button.url}` : '', '', '— CreatorTrack · creatortrack.online']
     .filter((l, i, a) => l !== '' || i === a.length - 2)
     .join('\n\n');
   const html = `<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#1f1d2b">
 <div style="font-weight:700;font-size:18px;color:#6d28d9;margin-bottom:20px">CreatorTrack</div>
 ${paragraphs.map((p) => `<p style="font-size:15px;line-height:1.55;margin:0 0 14px">${escapeHtml(p)}</p>`).join('\n')}
 ${button ? `<p style="margin:22px 0"><a href="${escapeHtml(button.url)}" style="background:#6d28d9;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;display:inline-block">${escapeHtml(button.label)}</a></p>` : ''}
-<p style="font-size:12px;color:#77738a;margin-top:28px">CreatorTrack · creatortrack.lk</p></div>`;
+<p style="font-size:12px;color:#77738a;margin-top:28px">CreatorTrack · creatortrack.online</p></div>`;
   return { to, subject, text, html };
 }
 

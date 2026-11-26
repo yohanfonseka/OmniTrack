@@ -1,7 +1,7 @@
 # CreatorTrack — Product Spec (Iterations 1 & 2)
 
 **Status:** Draft for approval
-**Website:** creatortrack.lk
+**Website:** creatortrack.online
 **Lives in:** the OmniTrack repo at `apps/creators/`, as a separate app with its own users, database (Firestore) and Cloud Run service. Nothing is shared with the OmniTrack agency app's data or logins.
 
 ## Principles
@@ -56,11 +56,11 @@ Creators connect any combination of **Instagram, TikTok and YouTube**, and need 
 All routes end in the same steps: create account, verify email, set up profile, connect at least one platform.
 
 ### 3.1 Open sign-up
-Anyone can sign up at `creatortrack.lk/signup`.
+Anyone can sign up at `creatortrack.online/signup`.
 
 ### 3.2 Personal invitation (admin)
 - Admin clicks **Invite creator** and enters a name, plus optional email and phone.
-- The system creates a single-use link, e.g. `creatortrack.lk/join/x7Kp2m`, valid for **14 days**.
+- The system creates a single-use link, e.g. `creatortrack.online/join/x7Kp2m`, valid for **14 days**.
 - **Share options:**
   - Copy link
   - Send via WhatsApp: opens WhatsApp with a prefilled message
@@ -71,7 +71,7 @@ Anyone can sign up at `creatortrack.lk/signup`.
 - **Invitation list** with status *Sent → Opened → Signed up → Connected*, plus resend and cancel.
 
 ### 3.3 Invite a friend (creator referral)
-- Every creator has a reusable referral link, e.g. `creatortrack.lk/r/anne`, that never expires.
+- Every creator has a reusable referral link, e.g. `creatortrack.online/r/anne`, that never expires.
 - **Share options:** Copy, WhatsApp or the native share sheet, with a prefilled message:
   > "I'm on CreatorTrack, where brands find creators with verified stats. Join free: [link]"
 - Sign-ups through it are attributed to the referrer.
@@ -86,7 +86,7 @@ Invite, referral and profile links show a preview card with the CreatorTrack log
 
 - Display name, short bio, city, country.
 - **Categories: choose 1–5** from the list below.
-- Public link name, e.g. `creatortrack.lk/c/anne`. Unique, editable.
+- Public link name, e.g. `creatortrack.online/c/anne`. Unique, editable.
 - Private contact email, used by the platform only in Iterations 1–2.
 - Profile appears in search once at least one platform is connected and the profile isn't hidden by an admin.
 
@@ -167,7 +167,7 @@ History note: Instagram and TikTok growth charts fill in day by day from our sna
 
 ## 9. Pre-launch checklist (outside the code)
 
-- [ ] Domain **creatortrack.lk**, pointed at Cloud Run
+- [ ] Domain **creatortrack.online**, pointed at Cloud Run
 - [ ] **Meta developer app** (Instagram API with Instagram Login), with App Review
 - [ ] **TikTok developer app** (Login Kit + Display API), with app review
 - [ ] **Google Cloud OAuth app** (YouTube Data + Analytics, read-only, and Google sign-in), with verification
@@ -238,7 +238,7 @@ Enabled once there are enough creators per category, e.g. "#12 in Food & Drink b
 
 | Topic | Decision |
 |---|---|
-| Name and domain | CreatorTrack, creatortrack.lk |
+| Name and domain | CreatorTrack, creatortrack.online |
 | Creator pricing | Free, always |
 | Platforms | Instagram, TikTok, YouTube |
 | Data source | Official platform APIs (no paid connector) |

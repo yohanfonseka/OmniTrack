@@ -1,4 +1,4 @@
-# CreatorTrack (creatortrack.lk)
+# CreatorTrack (creatortrack.online)
 
 Creators connect Instagram, TikTok and YouTube; the app pulls their stats from each platform's official API daily; brands browse verified headline stats and, with a verified email, see full reports and download PDFs. Free for creators, always. See [SPEC.md](SPEC.md) for the product spec (Iterations 1 and 2).
 
@@ -66,18 +66,18 @@ Create a Cloud Build trigger with build config `apps/creators/cloudbuild.yaml` a
 
 ```bash
 gcloud run services update creatortrack --region=asia-southeast1 \
-  --set-env-vars=BASE_URL=https://creatortrack.lk,FIRESTORE_DATABASE_ID=creatortrack,FIREBASE_PROJECT_ID=omnitrack-507708,ADMIN_EMAILS=you@example.com,EMAIL_FROM="CreatorTrack <hello@creatortrack.lk>",GOOGLE_CLIENT_ID=…,INSTAGRAM_APP_ID=…,TIKTOK_CLIENT_KEY=… \
+  --set-env-vars=BASE_URL=https://creatortrack.online,FIRESTORE_DATABASE_ID=creatortrack,FIREBASE_PROJECT_ID=omnitrack-507708,ADMIN_EMAILS=you@example.com,EMAIL_FROM="CreatorTrack <hello@creatortrack.online>",GOOGLE_CLIENT_ID=…,INSTAGRAM_APP_ID=…,TIKTOK_CLIENT_KEY=… \
   --set-secrets=TOKEN_ENCRYPTION_KEY=ct-token-key:latest,INTERNAL_SECRET=ct-internal-secret:latest,RESEND_API_KEY=ct-resend-key:latest,GOOGLE_CLIENT_SECRET=ct-google-secret:latest,INSTAGRAM_APP_SECRET=ct-instagram-secret:latest,TIKTOK_CLIENT_SECRET=ct-tiktok-secret:latest
 ```
 
 In production the server refuses to start without `BASE_URL`, `TOKEN_ENCRYPTION_KEY`, `INTERNAL_SECRET`, Firestore and `RESEND_API_KEY`, and with `DEMO_MODE` set. A platform with no credentials shows "Coming soon", so you can launch with only the platforms that have passed review.
 
-Map the domain: `gcloud beta run domain-mappings create --service=creatortrack --domain=creatortrack.lk --region=asia-southeast1`.
+Map the domain: `gcloud beta run domain-mappings create --service=creatortrack --domain=creatortrack.online --region=asia-southeast1`.
 
 ### 3. Scheduled jobs (Cloud Scheduler)
 
 ```bash
-URL=https://creatortrack.lk
+URL=https://creatortrack.online
 SECRET=$(gcloud secrets versions access latest --secret=ct-internal-secret)
 gcloud scheduler jobs create http ct-daily-sync    --location=asia-southeast1 --schedule="17 2 * * *"  --time-zone=Asia/Colombo --uri=$URL/internal/sync          --http-method=POST --headers=x-internal-secret=$SECRET --attempt-deadline=30m
 gcloud scheduler jobs create http ct-weekly-digest --location=asia-southeast1 --schedule="23 9 * * 1"  --time-zone=Asia/Colombo --uri=$URL/internal/weekly-digest --http-method=POST --headers=x-internal-secret=$SECRET --attempt-deadline=30m
@@ -88,10 +88,10 @@ gcloud scheduler jobs create http ct-cleanup       --location=asia-southeast1 --
 
 | Platform | Where | Redirect URI | Scopes / products |
 |---|---|---|---|
-| Google sign-in | Google Cloud → APIs & Services → Credentials (OAuth client, Web) | `https://creatortrack.lk/api/auth/google/callback` | `openid email profile` |
-| YouTube | same OAuth client | `https://creatortrack.lk/api/connect/youtube/callback` | Enable **YouTube Data API v3** and **YouTube Analytics API**; scopes `youtube.readonly`, `yt-analytics.readonly` (needs Google verification) |
-| Instagram | developers.facebook.com → app → Instagram → API setup with Instagram login | `https://creatortrack.lk/api/connect/instagram/callback` | `instagram_business_basic`, `instagram_business_manage_insights` (App Review) |
-| TikTok | developers.tiktok.com → app → Login Kit | `https://creatortrack.lk/api/connect/tiktok/callback` | `user.info.basic`, `user.info.profile`, `user.info.stats`, `video.list` (app review) |
+| Google sign-in | Google Cloud → APIs & Services → Credentials (OAuth client, Web) | `https://creatortrack.online/api/auth/google/callback` | `openid email profile` |
+| YouTube | same OAuth client | `https://creatortrack.online/api/connect/youtube/callback` | Enable **YouTube Data API v3** and **YouTube Analytics API**; scopes `youtube.readonly`, `yt-analytics.readonly` (needs Google verification) |
+| Instagram | developers.facebook.com → app → Instagram → API setup with Instagram login | `https://creatortrack.online/api/connect/instagram/callback` | `instagram_business_basic`, `instagram_business_manage_insights` (App Review) |
+| TikTok | developers.tiktok.com → app → Login Kit | `https://creatortrack.online/api/connect/tiktok/callback` | `user.info.basic`, `user.info.profile`, `user.info.stats`, `video.list` (app review) |
 
 All three reviews ask for the privacy policy (`/privacy`), terms (`/terms`) and data-deletion instructions (`/data-deletion`) URLs. The wording on those pages is a **draft** and must be approved before submitting.
 

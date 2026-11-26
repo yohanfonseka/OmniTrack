@@ -86,7 +86,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16">{children}</main>
       <footer className="border-t border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} CreatorTrack · creatortrack.lk · Free for creators, always.</span>
+          <span>© {new Date().getFullYear()} CreatorTrack · creatortrack.online · Free for creators, always.</span>
           <div className="flex gap-4">
             <Link href="/privacy" className="hover:text-ink">Privacy</Link>
             <Link href="/terms" className="hover:text-ink">Terms</Link>

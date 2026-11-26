@@ -31,7 +31,7 @@ export const config = {
   demoMode: env.DEMO_MODE === 'true',
   email: {
     resendApiKey: env.RESEND_API_KEY || '',
-    from: env.EMAIL_FROM || 'CreatorTrack <hello@creatortrack.lk>',
+    from: env.EMAIL_FROM || 'CreatorTrack <hello@creatortrack.online>',
   },
   google: {
     clientId: env.GOOGLE_CLIENT_ID || '',

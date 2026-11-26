@@ -32,7 +32,7 @@ export function ProfileForm({ initial, submitLabel, onSaved }: { initial: Creato
     <form className="grid gap-5" onSubmit={submit}>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Display name"><input className="input" value={f.displayName} onChange={(e) => set('displayName', e.target.value)} required minLength={2} maxLength={60} /></Field>
-        <Field label="Your link" hint={`creatortrack.lk/c/${f.slug || '…'}`}>
+        <Field label="Your link" hint={`creatortrack.online/c/${f.slug || '…'}`}>
           <input className="input" value={f.slug} onChange={(e) => set('slug', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} required minLength={3} maxLength={30} />
         </Field>
       </div>

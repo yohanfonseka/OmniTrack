@@ -40,7 +40,7 @@ export function Privacy() {
         <li>Delete your account from Settings; everything we hold about you is deleted. See <Link href="/data-deletion" className="underline">data deletion</Link>.</li>
       </ul>
       <h2>Contact</h2>
-      <p>privacy@creatortrack.lk</p>
+      <p>privacy@creatortrack.online</p>
     </Page>
   );
 }
@@ -68,7 +68,7 @@ export function DataDeletion() {
         <li><b>One platform:</b> sign in, open your dashboard, and press disconnect next to the platform. Its data is deleted straight away.</li>
         <li><b>Everything:</b> sign in, go to <Link href="/settings" className="underline">Settings</Link> and use “Delete my account”. Your account, profile, connected platforms and statistics are permanently deleted.</li>
         <li>You can also remove CreatorTrack’s access from inside Instagram, TikTok or your Google account settings. We stop receiving data immediately, and your profile shows its last verified date.</li>
-        <li>Can’t sign in? Email privacy@creatortrack.lk from your account’s address and we’ll delete it within 30 days.</li>
+        <li>Can’t sign in? Email privacy@creatortrack.online from your account’s address and we’ll delete it within 30 days.</li>
       </ul>
     </Page>
   );
