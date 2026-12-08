@@ -187,7 +187,7 @@ export function Landing() {
 
       {/* Final CTA */}
       <section className="overflow-hidden rounded-3xl bg-brand-800 text-center text-white">
-        <Photo name="community" alt="A group of creators" className="h-40 sm:h-56" />
+        <Photo name="community" alt="A group of creators laughing together at a café" className="h-44 sm:h-72" />
         <div className="px-6 pb-12 pt-8 sm:px-12 sm:pb-16">
         <HeartHandshake size={36} className="mx-auto text-brand-200" />
         <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Let your numbers speak for you.</h2>
