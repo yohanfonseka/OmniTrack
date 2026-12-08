@@ -25,7 +25,7 @@ export function BrandHome() {
             ))}
           </div>
         ) : (
-          <Empty>Nothing yet. <Link href="/" className="font-semibold text-brand-700">Find creators</Link></Empty>
+          <Empty>Nothing yet. <Link href="/creators" className="font-semibold text-brand-700">Find creators</Link></Empty>
         )}
       </div>
     </div>

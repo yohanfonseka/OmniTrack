@@ -8,6 +8,7 @@ import { BrandOnboarding, ForgotPassword, Join, Login, Referral, ResetPassword, 
 import { BrandHome } from './pages/Brand';
 import { Dashboard } from './pages/Dashboard';
 import { Home } from './pages/Home';
+import { Landing } from './pages/Landing';
 import { DataDeletion, NotFound, Privacy, Terms } from './pages/Legal';
 import { Onboarding } from './pages/Onboarding';
 import { Profile } from './pages/Profile';
@@ -35,10 +36,11 @@ function GuestOnly({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-function route(path: string): ReactNode {
+function route(path: string, signedIn: boolean): ReactNode {
   let p: Record<string, string> | null;
   switch (path.replace(/\/$/, '') || '/') {
-    case '/': return <Home />;
+    case '/': return signedIn ? <Home /> : <Landing />;
+    case '/creators': return <Home />;
     case '/signup': return <GuestOnly><Signup /></GuestOnly>;
     case '/login': return <GuestOnly><Login /></GuestOnly>;
     case '/verify-email': return <VerifyEmail />;
@@ -61,7 +63,7 @@ function route(path: string): ReactNode {
 }
 
 export function App() {
-  const { loading } = useAuth();
+  const { loading, me } = useAuth();
   const { path } = useLocation();
-  return <Layout>{loading ? <Spinner /> : route(path)}</Layout>;
+  return <Layout>{loading ? <Spinner /> : route(path, !!me)}</Layout>;
 }

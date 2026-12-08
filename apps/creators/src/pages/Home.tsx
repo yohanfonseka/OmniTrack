@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Search, ShieldCheck, Sparkles, Users } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { CreatorCardView } from '../components/CreatorCard';
@@ -36,7 +36,7 @@ export function Home() {
     const next = new URLSearchParams(qs);
     value ? next.set(key, value) : next.delete(key);
     if (key !== 'page') next.delete('page');
-    navigate(`/?${next}`, { replace: true });
+    navigate(`/creators?${next}`, { replace: true });
   };
   const setRange = (i: number) => {
     const next = new URLSearchParams(qs);
@@ -44,7 +44,7 @@ export function Home() {
     r.min ? next.set('minFollowers', r.min) : next.delete('minFollowers');
     r.max ? next.set('maxFollowers', r.max) : next.delete('maxFollowers');
     next.delete('page');
-    navigate(`/?${next}`, { replace: true });
+    navigate(`/creators?${next}`, { replace: true });
   };
   const rangeIndex = Math.max(0, FOLLOWER_RANGES.findIndex((r) => r.min === (query.get('minFollowers') ?? '') && r.max === (query.get('maxFollowers') ?? '')));
   const page = Number(query.get('page') || 1);
@@ -52,23 +52,10 @@ export function Home() {
 
   return (
     <>
-      {!me && (
-        <div className="py-10 sm:py-14">
-          <div className="max-w-2xl">
-            <span className="chip"><ShieldCheck size={14} /> Stats verified directly from each platform</span>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">Find Sri Lankan creators with <span className="text-brand-700">real, verified</span> numbers.</h1>
-            <p className="mt-4 text-lg text-muted">Instagram, TikTok and YouTube stats pulled straight from the platforms, with no screenshots and no guesswork. Free for creators, always.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/signup?role=creator" className="btn-primary"><Sparkles size={16} /> I'm a creator: join free</Link>
-              <Link href="/signup?role=brand" className="btn-secondary"><Users size={16} /> I'm a brand</Link>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div className={me ? 'pt-8' : ''}>
-        <h2 className="text-xl font-semibold">{me ? 'Find creators' : 'Browse creators'}</h2>
-        <form className="mt-4 grid gap-3 md:grid-cols-[1fr_200px_auto]" onSubmit={(e) => { e.preventDefault(); const n = new URLSearchParams(qs); q ? n.set('q', q) : n.delete('q'); location ? n.set('location', location) : n.delete('location'); n.delete('page'); navigate(`/?${n}`, { replace: true }); }}>
+      <div className="pt-8">
+        <h1 className="text-2xl font-bold tracking-tight">Find creators</h1>
+        {!me && <p className="mt-1 text-sm text-muted">Headline stats are free to browse. <Link href="/signup?role=brand" className="font-semibold text-brand-700 hover:underline">Sign up as a brand</Link> to see full reports.</p>}
+        <form className="mt-4 grid gap-3 md:grid-cols-[1fr_200px_auto]" onSubmit={(e) => { e.preventDefault(); const n = new URLSearchParams(qs); q ? n.set('q', q) : n.delete('q'); location ? n.set('location', location) : n.delete('location'); n.delete('page'); navigate(`/creators?${n}`, { replace: true }); }}>
           <div className="relative">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
             <input className="input pl-9" placeholder="Search by name, handle or bio" value={q} onChange={(e) => setQ(e.target.value)} />

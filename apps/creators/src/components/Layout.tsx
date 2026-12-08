@@ -42,7 +42,7 @@ function VerifyEmailBanner() {
 export function Layout({ children }: { children: ReactNode }) {
   const { me, logout } = useAuth();
   const [open, setOpen] = useState(false);
-  const links: { href: string; label: string }[] = [{ href: '/', label: 'Find creators' }];
+  const links: { href: string; label: string }[] = [{ href: '/creators', label: 'Find creators' }];
   if (me?.role === 'creator') links.push({ href: '/dashboard', label: 'My dashboard' }, { href: '/settings', label: 'Settings' });
   if (me?.role === 'brand') links.push({ href: '/brand', label: 'Recently viewed' }, { href: '/settings', label: 'Settings' });
   if (me?.isAdmin) links.push({ href: '/admin', label: 'Admin' });
