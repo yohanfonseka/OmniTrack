@@ -1,12 +1,13 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
-  ArrowRight, BadgeCheck, BarChart3, Camera, ChevronDown, Download, Eye, FileText, Gift, HeartHandshake,
-  Link2, Lock, MapPin, Search, Share2, ShieldCheck, Sparkles, TrendingUp, Users, X,
+  ArrowRight, BadgeCheck, BarChart3, Camera, ChevronDown, Download, Eye, Gift, HeartHandshake,
+  Link2, Lock, Search, Share2, ShieldCheck, Sparkles, TrendingUp, Users, X,
 } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { CreatorCardView } from '../components/CreatorCard';
 import { PlatformIcon } from '../components/PlatformIcon';
+import { Photo } from '../components/People';
 import { Link } from '../router';
 import { CATEGORIES } from '../../shared/categories';
 import { PLATFORM_LABELS, PLATFORMS, type CreatorCard } from '../../shared/types';
@@ -58,12 +59,33 @@ export function Landing() {
         </div>
       </section>
 
+      {/* People */}
+      <section>
+        <SectionHeading eyebrow="Made for local creators" title="Whatever you create, show it with real numbers" sub="Food, fashion, travel, tech, comedy and more. Every creator gets the same verified profile, whether you have 2,000 followers or 2 million." />
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {([
+            ['food', 'Food creator holding a bowl of food', 'Food & Drink', 'Recipes, reviews and street food'],
+            ['fashion', 'Fashion creator filming on a phone', 'Fashion & Beauty', 'Looks, hauls and tutorials'],
+            ['travel', 'Travel creator with a backpack in the hills', 'Travel', 'Hidden spots and weekend trips'],
+          ] as const).map(([name, alt, title, text]) => (
+            <figure key={name} className="card overflow-hidden">
+              <Photo name={name} alt={alt} className="aspect-[4/3]" />
+              <figcaption className="p-5">
+                <div className="font-semibold">{title}</div>
+                <p className="mt-1 text-sm text-muted">{text}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       {/* How it works */}
       <section id="how-it-works">
         <SectionHeading eyebrow="How it works" title="Two minutes to a verified profile" />
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <Steps
             who="For creators"
+            image={<Photo name="studio" alt="A creator at a desk checking their stats" className="-mx-6 -mt-6 mb-6 aspect-[16/7] sm:-mx-8 sm:-mt-8" />}
             icon={<Sparkles size={18} />}
             steps={[
               { title: 'Sign up free', text: 'Email or Google. Pick up to 5 categories so brands can find you.' },
@@ -74,6 +96,7 @@ export function Landing() {
           />
           <Steps
             who="For brands"
+            image={<Photo name="brand" alt="A marketing team reviewing a creator report" className="-mx-6 -mt-6 mb-6 aspect-[16/7] sm:-mx-8 sm:-mt-8" />}
             icon={<Users size={18} />}
             steps={[
               { title: 'Search and filter', text: 'By category, platform, follower size, engagement and location.' },
@@ -163,13 +186,16 @@ export function Landing() {
       </section>
 
       {/* Final CTA */}
-      <section className="overflow-hidden rounded-3xl bg-brand-800 px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+      <section className="overflow-hidden rounded-3xl bg-brand-800 text-center text-white">
+        <Photo name="community" alt="A group of creators" className="h-40 sm:h-56" />
+        <div className="px-6 pb-12 pt-8 sm:px-12 sm:pb-16">
         <HeartHandshake size={36} className="mx-auto text-brand-200" />
         <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Let your numbers speak for you.</h2>
         <p className="mx-auto mt-3 max-w-xl text-brand-100">Join creators across Sri Lanka showing brands their real reach. It's free, and it always will be.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/signup?role=creator" className="btn bg-white px-6 py-3 text-base text-brand-800 hover:bg-brand-50"><Sparkles size={18} /> Join as a creator</Link>
           <Link href="/signup?role=brand" className="btn border border-brand-500 px-6 py-3 text-base text-white hover:bg-brand-700"><Users size={18} /> Join as a brand</Link>
+        </div>
         </div>
       </section>
     </div>
@@ -195,9 +221,10 @@ function SectionHeading({ eyebrow, title, sub, left }: { eyebrow: string; title:
   );
 }
 
-function Steps({ who, icon, steps, cta }: { who: string; icon: ReactNode; steps: { title: string; text: string }[]; cta: ReactNode }) {
+function Steps({ who, icon, steps, cta, image }: { who: string; icon: ReactNode; steps: { title: string; text: string }[]; cta: ReactNode; image?: ReactNode }) {
   return (
-    <div className="card flex flex-col p-6 sm:p-8">
+    <div className="card flex flex-col overflow-hidden p-6 sm:p-8">
+      {image}
       <div className="flex items-center gap-2 font-semibold text-brand-800">{icon} {who}</div>
       <ol className="mt-6 flex-1 space-y-6">
         {steps.map((s, i) => (
@@ -229,44 +256,28 @@ function Feature({ icon, title, text }: { icon: ReactNode; title: string; text: 
 function HeroVisual() {
   const bars = [38, 44, 41, 52, 58, 55, 66, 72, 70, 81, 88, 94];
   return (
-    <div className="relative mx-auto w-full max-w-md">
-      <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-100 via-brand-50 to-transparent" />
-      <div className="card p-6 shadow-xl shadow-brand-900/5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-800">SP</div>
-            <div>
-              <div className="font-semibold">Sample Creator</div>
-              <div className="mt-0.5 flex items-center gap-1 text-xs text-muted"><MapPin size={12} /> Colombo, Sri Lanka</div>
-            </div>
-          </div>
+    <div className="relative mx-auto w-full max-w-md pb-24 sm:pb-10 lg:max-w-none lg:pl-10">
+      <Photo name="hero" alt="A creator filming a video on her phone" className="aspect-[5/6] rounded-3xl" />
+      <div className="absolute right-3 top-4 flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-xs font-semibold shadow-lg">
+        <Link2 size={14} className="text-brand-700" /> creatortrack.online/c/you <Share2 size={12} className="text-muted" />
+      </div>
+      <div className="card absolute bottom-0 left-0 w-[min(300px,85%)] p-4 shadow-xl shadow-brand-900/10">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700"><BadgeCheck size={14} /> Verified today</div>
           <span className="rounded-full bg-canvas px-2 py-0.5 text-[11px] font-medium text-muted">Example</span>
         </div>
-        <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-700"><BadgeCheck size={14} /> Verified today</div>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          <span className="chip">Food & Drink</span><span className="chip">Travel</span><span className="chip">Lifestyle</span>
-        </div>
-        <div className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-4">
+        <div className="mt-3 grid grid-cols-3 gap-2">
           <MiniStat label="Followers" value="48.2K" />
-          <MiniStat label="Engagement" value="5.6%" />
+          <MiniStat label="Engage." value="5.6%" />
           <MiniStat label="Avg views" value="21K" />
         </div>
-        <div className="mt-5">
-          <div className="eyebrow">Follower growth</div>
-          <div className="mt-2 flex h-20 items-end gap-1.5" aria-hidden="true">
-            {bars.map((h, i) => <div key={i} className="flex-1 rounded-t bg-brand-500/80" style={{ height: `${h}%` }} />)}
-          </div>
+        <div className="mt-3 flex h-10 items-end gap-1" aria-hidden="true">
+          {bars.map((h, i) => <div key={i} className="flex-1 rounded-t bg-brand-500/80" style={{ height: `${h}%` }} />)}
         </div>
-        <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
-          <div className="flex gap-3">{PLATFORMS.map((p) => <PlatformIcon key={p} platform={p} size={18} />)}</div>
-          <span className="flex items-center gap-1 text-xs font-semibold text-brand-700"><FileText size={14} /> PDF report</span>
+        <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
+          <div className="flex gap-2.5">{PLATFORMS.map((p) => <PlatformIcon key={p} platform={p} size={16} />)}</div>
+          <span className="flex items-center gap-1 text-xs font-semibold text-brand-700"><Lock size={12} /> Full report</span>
         </div>
-      </div>
-      <div className="absolute -bottom-5 -left-3 hidden items-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-xs font-semibold shadow-lg sm:flex">
-        <Lock size={14} className="text-brand-700" /> Full report for verified brands
-      </div>
-      <div className="absolute -right-3 -top-4 hidden items-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-xs font-semibold shadow-lg sm:flex">
-        <Link2 size={14} className="text-brand-700" /> creatortrack.online/c/you <Share2 size={12} className="text-muted" />
       </div>
     </div>
   );
