@@ -31,7 +31,7 @@ export function Landing() {
             Creators with <span className="text-brand-700">real numbers.</span> Brands who can trust them.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted">
-            CreatorTrack pulls Instagram, TikTok and YouTube stats straight from the official platform APIs. No screenshots, no guesswork.
+            CreatorTrack pulls Instagram, TikTok and YouTube stats straight from the platforms themselves. No screenshots, no guesswork.
             Free for creators, always.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -110,7 +110,7 @@ export function Landing() {
 
       {/* Why verified */}
       <section>
-        <SectionHeading eyebrow="Why verified matters" title="Screenshots can be edited. API data can't." />
+        <SectionHeading eyebrow="Why verified matters" title="Screenshots can be edited. Platform data can't." />
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <div className="card p-6 sm:p-8">
             <div className="flex items-center gap-2 font-semibold text-muted"><Camera size={18} /> The usual way</div>

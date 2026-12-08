@@ -96,7 +96,7 @@ export function renderPdf(opts: PdfOptions): Promise<Buffer> {
     doc.page.margins.bottom = 0; // allow writing in the footer area without starting a new page
     const y = doc.page.height - 36;
     doc.fillColor(MUTED).font('Helvetica').fontSize(7.5);
-    const left = opts.stamp ? latin1(opts.stamp) : 'Stats pulled directly from each platform via its official API.';
+    const left = opts.stamp ? latin1(opts.stamp) : 'Stats pulled directly from each platform through its official connection.';
     doc.text(left, 48, y, { width: W * 0.75, lineBreak: false });
     doc.text(`Page ${i - range.start + 1} of ${range.count}`, 48, y, { width: W, align: 'right', lineBreak: false });
   }

@@ -132,7 +132,7 @@ export function Profile({ slug }: { slug: string }) {
           {!unlocked && <LockedPanel access={page.access} slug={slug} />}
         </>
       )}
-      <p className="mt-8 text-xs text-muted">Stats are pulled directly from each platform through its official API after the creator connects their account, then refreshed daily.</p>
+      <p className="mt-8 text-xs text-muted">Stats are pulled directly from each platform through its official connection after the creator connects their account, then refreshed daily.</p>
     </div>
   );
 }
