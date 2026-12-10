@@ -19,6 +19,12 @@ export function createApp(deps: Deps) {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
+  // www.<domain> → <domain>, so sign-in cookies and OAuth callbacks share one address.
+  const baseHost = new URL(config.baseUrl).hostname;
+  app.use((req, res, next) => {
+    if (req.hostname === `www.${baseHost}`) return res.redirect(301, config.baseUrl + req.originalUrl);
+    next();
+  });
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
