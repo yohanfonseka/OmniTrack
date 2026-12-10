@@ -64,6 +64,7 @@ fi
 
 # ---------------------------------------------------------------- 4. Keys
 bold "4/8  Keys and settings (stored in Secret Manager; what you type is hidden)"
+[[ "$UPDATE_KEYS" == true ]] && echo "  (Press Enter on any question to keep what's already saved.)"
 
 secret_exists() { gcloud secrets describe "$1" --project "$PROJECT" >/dev/null 2>&1; }
 save_secret() {   # save_secret <name> <value>
@@ -86,6 +87,7 @@ ask_secret() {
     value="$(printf '%s' "$value" | tr -d '[:space:]' )"
     [[ "$visible" == "list" ]] && value="$(printf '%s' "$value" | tr 'A-Z' 'a-z')"
     if [[ -n "$value" ]]; then save_secret "$name" "$value"; ok "Saved"; return; fi
+    if secret_exists "$name"; then ok "Kept the saved value"; return; fi
     if [[ "$need" == optional ]]; then warn "Skipped (that platform will show \"Coming soon\")"; return; fi
     echo "  This one is required."
   done
