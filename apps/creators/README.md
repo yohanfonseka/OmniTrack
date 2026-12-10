@@ -45,6 +45,15 @@ Every full-report view by a brand is recorded in `brandViews` (brand, creator, f
 
 ## Deploy (Cloud Run, project `omnitrack-507708`)
 
+**Quickest way:** in Google Cloud Shell, run
+
+```bash
+git clone -b claude/wizardly-euler-8yzg7u https://github.com/yohanfonseka/OmniTrack.git
+bash OmniTrack/apps/creators/deploy/setup.sh
+```
+
+[`deploy/setup.sh`](deploy/setup.sh) does everything below: database, secrets (it asks for keys with hidden input), service account, deploy, scheduled jobs and the domain mapping, and prints the DNS records for Namecheap. Run it again after `git pull` to redeploy, or with `--update-keys` to add platform keys. The manual steps follow for reference.
+
 ### 1. One-time setup
 
 ```bash
