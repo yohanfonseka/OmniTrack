@@ -1,4 +1,3 @@
-import { Notice } from '../components/ui';
 import { Link } from '../router';
 
 function Page({ title, children }: { title: string; children: React.ReactNode }) {
@@ -10,14 +9,9 @@ function Page({ title, children }: { title: string; children: React.ReactNode })
   );
 }
 
-const DRAFT = (
-  <Notice kind="warn">Draft wording for review. The final text must be approved by the business owner or a lawyer before launch.</Notice>
-);
-
 export function Privacy() {
   return (
     <Page title="Privacy Policy">
-      {DRAFT}
       <h2>What we collect</h2>
       <ul>
         <li>Account details you give us: name, email address, company name (brands), and your profile (bio, categories, city).</li>
@@ -34,6 +28,15 @@ export function Privacy() {
         <li>We never post to your accounts, read your messages or sell your data.</li>
         <li>We never show creators which brands viewed their report: only a count.</li>
       </ul>
+      <h2>Google and YouTube data</h2>
+      <ul>
+        <li>CreatorTrack uses YouTube API Services. When a creator connects YouTube, we read their channel details, recent videos with their view, like and comment counts, and aggregated audience reports (age, gender, country, watch time) for that channel only. Access is read-only.</li>
+        <li>We use this data only to show the creator their own dashboard and media kit, and to show their verified statistics on their CreatorTrack profile and in reports to brands with a verified email. We do not use it for advertising, and we do not sell it.</li>
+        <li>Access tokens are stored encrypted. Statistics are refreshed daily while the account stays connected, and deleted when the creator disconnects YouTube or deletes their account.</li>
+        <li>CreatorTrack’s use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" className="underline" target="_blank" rel="noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+        <li>By connecting YouTube you agree to the <a href="https://www.youtube.com/t/terms" className="underline" target="_blank" rel="noreferrer">YouTube Terms of Service</a>. Google’s handling of your data is described in the <a href="https://policies.google.com/privacy" className="underline" target="_blank" rel="noreferrer">Google Privacy Policy</a>.</li>
+        <li>You can revoke CreatorTrack’s access at any time from your <a href="https://myaccount.google.com/connections" className="underline" target="_blank" rel="noreferrer">Google Account security settings</a>, as well as by disconnecting YouTube on your dashboard.</li>
+      </ul>
       <h2>Your control</h2>
       <ul>
         <li>Disconnect a platform at any time from your dashboard; its data is deleted immediately.</li>
@@ -48,12 +51,12 @@ export function Privacy() {
 export function Terms() {
   return (
     <Page title="Terms of Service">
-      {DRAFT}
       <ul>
         <li>CreatorTrack is free for creators. Brands may be charged for full reports in future; any change will be announced in advance.</li>
         <li>Creators may only connect accounts they own or manage.</li>
         <li>Reports and PDFs are for the downloading brand’s own evaluation of creators and must not be redistributed.</li>
         <li>Statistics come from each platform’s API and are shown as provided; CreatorTrack does not guarantee future performance.</li>
+        <li>Creators who connect YouTube agree to be bound by the <a href="https://www.youtube.com/t/terms" className="underline" target="_blank" rel="noreferrer">YouTube Terms of Service</a>.</li>
         <li>We may hide profiles or suspend accounts that are fake, misleading or abusive.</li>
       </ul>
     </Page>
