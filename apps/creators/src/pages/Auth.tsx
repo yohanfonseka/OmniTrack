@@ -126,7 +126,7 @@ export function Signup(props: SignupProps) {
         {error && <Notice kind="error">{error}</Notice>}
         <button className="btn-primary" disabled={busy}>{busy ? 'Creating account…' : 'Create account'}</button>
         <p className="text-center text-xs text-muted">
-          By joining you agree to our <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>.
+          By joining you confirm you’re 18 or over and agree to our <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>.
         </p>
       </form>
       {!fixedCreator && (
